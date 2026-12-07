@@ -21,10 +21,7 @@ return {
                     ['clangd'] = function()
                         local nix_bin = vim.fn.expand('~/.nix-profile/bin')
                         vim.lsp.config('clangd', {
-                            cmd = {
-                                'clangd',
-                                '--query-driver=' .. nix_bin .. '/cc,' .. nix_bin .. '/gcc',
-                            },
+                            cmd = { 'clangd', '--query-driver=**' },
                         })
                         vim.lsp.enable('clangd')
                     end,
